@@ -3,7 +3,7 @@ import { css } from "@emotion/css";
 
 type TTXT = {[key: string]: SVGTextElement | null};
 type RefCallback = (t: SVGTextElement | null) => void;
-const MAX_SCALE_FACTOR = 1.75
+const MAX_SCALE_FACTOR = 1.5
 
 export interface SVGProps {
     OnSizeUpdate?: () => void;
