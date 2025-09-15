@@ -3,13 +3,16 @@ import { css } from "@emotion/css";
 
 type TTXT = {[key: string]: SVGTextElement | null};
 type RefCallback = (t: SVGTextElement | null) => void;
+const MAX_SCALE_FACTOR = 1.75
 
 export interface SVGProps {
     OnSizeUpdate?: () => void;
 };
 export interface SVGState {
     externalSet: boolean;
+    owidth: number;
     width: number;
+    oheight: number;
     height: number;
 };
 
@@ -19,7 +22,9 @@ export class SVGVizual<P = {}> extends React.Component<SVGProps & P, SVGState> {
     
     state: Readonly<SVGState> = {
         externalSet: false,
+        owidth: 0,
         width: 0,
+        oheight: 0,
         height: 0
     };
 
@@ -39,6 +44,11 @@ export class SVGVizual<P = {}> extends React.Component<SVGProps & P, SVGState> {
     setSize(w?: number, h?: number): void {
         if (!this._isMounted)
             return;
+
+        if (w !== undefined) {
+            if ((this.state.owidth * MAX_SCALE_FACTOR) < w)
+                w = this.state.owidth * MAX_SCALE_FACTOR;
+        }
 
         this.setState({
             ...this.state,
@@ -64,7 +74,9 @@ export class SVGVizual<P = {}> extends React.Component<SVGProps & P, SVGState> {
         this.setState({
             ...this.state,
             externalSet: false,
+            owidth: s.w,
             width: s.w,
+            oheight: s.h,
             height: s.h
         }, () => {
             this._isMounted = true;
@@ -93,7 +105,9 @@ export class SVGVizual<P = {}> extends React.Component<SVGProps & P, SVGState> {
             this.setState({
                 ...this.state,
                 externalSet: false,
+                owidth: s.w,
                 width: s.w,
+                oheight: s.h,
                 height: s.h
             }, this.props.OnSizeUpdate);
         }
