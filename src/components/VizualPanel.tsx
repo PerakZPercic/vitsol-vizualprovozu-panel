@@ -256,7 +256,17 @@ export const VizualPanel: React.FC<Props> = ({options, data, width, height, fiel
                 <SVGVizualBasic key={df.name} ref={t => svgs.push(t)} OnSizeUpdate={onSizeUpdate} header={df.display} value={df.value} removeHeader={df.display === "_"}/>
             </a>);
         } else {
-            fields.push(<a className={cx(styles.field, css`width: calc((100% / ${options.numCards}) - 0.25em); background-color: ${card.color === null ? "#000000cc" : ToRGBA(card.color, options.bgTransparency)};`)}>
+            // Gets the first link that is set
+            let link: string | null = null;
+            for (let j = 0; j < (card.fields as FieldData[]).length; j++) {
+                let df = (card.fields as FieldData[])[j];
+                if (df.link !== null) {
+                    link = df.link;
+                    break;
+                }
+            }
+
+            fields.push(<a {...ctrrib(link != null, "href", link)} className={cx(styles.field, css`width: calc((100% / ${options.numCards}) - 0.25em); background-color: ${card.color === null ? "#000000cc" : ToRGBA(card.color, options.bgTransparency)};`)}>
                 <SVGVizualGroup key={card.name} ref={t => svgs.push(t)} OnSizeUpdate={onSizeUpdate} fields={card.fields as FieldData[]} />
             </a>);
         }
