@@ -260,8 +260,20 @@ export const VizualPanel: React.FC<Props> = ({options, data, width, height, fiel
             let link: string | null = null;
             for (let j = 0; j < (card.fields as FieldData[]).length; j++) {
                 let df = (card.fields as FieldData[])[j];
-                if (df.link !== null) {
-                    link = df.link;
+                if (df == null)
+                    continue;
+
+                if (df.link != null) {
+                    link = encodeURI(replaceVariables(df.link, {
+                        ...scopedVars,
+                        __value: {
+                            value: {
+                                text: df.value as string,
+                                numeric: parseFloat(df.value),
+                                raw: df.value
+                            }
+                        }
+                    })).replace("%EF%BB%BF", "");
                     break;
                 }
             }
